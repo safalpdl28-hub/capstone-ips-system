@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel-Node — Live Operations</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" id="pulseDot"></span>
+    <span class="brand-name">SENTINEL&#8209;NODE</span>
+    <span class="brand-sub">Automated Intrusion Prevention System</span>
+  </div>
+  <div class="topbar-right">
+    <span class="status-line" id="statusLine">Connecting to sensor…</span>
+    <span class="clock" id="clock">--:--:--</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- KPI row -->
+  <section class="kpis">
+    <div class="kpi-card">
+      <span class="kpi-label">Packets analysed</span>
+      <span class="kpi-value" id="kpiPackets">0</span>
+    </div>
+    <div class="kpi-card kpi-alert">
+      <span class="kpi-label">Total alerts</span>
+      <span class="kpi-value" id="kpiAlerts">0</span>
+    </div>
+    <div class="kpi-card kpi-blocked">
+      <span class="kpi-label">IPs blocked</span>
+      <span class="kpi-value" id="kpiBlocked">0</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Uptime</span>
+      <span class="kpi-value" id="kpiUptime">00:00:00</span>
+    </div>
+  </section>
+
+  <!-- Main grid -->
+  <section class="grid">
+
+    <!-- Left column -->
+    <div class="col col-main">
+
+      <div class="panel panel-chart">
+        <div class="panel-head">
+          <h2>Traffic &amp; alert volume</h2>
+          <span class="panel-note">packets analysed vs. cumulative alerts</span>
+        </div>
+        <canvas id="trafficChart"></canvas>
+      </div>
+
+      <div class="panel panel-feed">
+        <div class="panel-head">
+          <h2>Live alert feed</h2>
+          <span class="panel-note">newest first</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Source IP</th>
+                <th>Category</th>
+                <th>Severity</th>
+                <th>Pattern</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="alertRows">
+              <tr class="empty-row"><td colspan="6">No alerts yet — monitoring in progress.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right column -->
+    <div class="col col-side">
+
+      <div class="panel panel-radar">
+        <div class="panel-head">
+          <h2>Threat radar</h2>
+          <span class="panel-note">source IPs by proximity to risk</span>
+        </div>
+        <canvas id="radarCanvas"></canvas>
+        <div class="radar-legend">
+          <span><i class="dot dot-critical"></i>Critical</span>
+          <span><i class="dot dot-high"></i>High</span>
+          <span><i class="dot dot-medium"></i>Medium</span>
+          <span><i class="dot dot-low"></i>Low</span>
+        </div>
+      </div>
+
+      <div class="panel panel-donut">
+        <div class="panel-head">
+          <h2>Attack categories</h2>
+          <span class="panel-note">share of total alerts</span>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="donutCanvas"></canvas>
+          <ul class="donut-legend" id="donutLegend"></ul>
+        </div>
+      </div>
+
+      <div class="panel panel-blocked">
+        <div class="panel-head">
+          <h2>Currently blocked</h2>
+          <span class="panel-note" id="blockedCount">0 active</span>
+        </div>
+        <ul class="blocked-list" id="blockedList">
+          <li class="empty-row">No active blocks.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

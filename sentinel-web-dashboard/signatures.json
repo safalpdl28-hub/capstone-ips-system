@@ -1,0 +1,51 @@
+{
+    "sql_injection": {
+        "patterns": [
+            "' OR '1'='1", "1=1", "UNION SELECT", "DROP TABLE",
+            "INSERT INTO", "DELETE FROM", "EXEC(", "EXECUTE(",
+            "CAST(", "CONVERT(", "BENCHMARK(", "SLEEP(", "XP_CMDSHELL",
+            "OR 1=1", "AND 1=1", "' --", "';--", "/*", "*/",
+            "@@VERSION", "INFORMATION_SCHEMA",
+            "' OR 1", "OR '1'='1", "' OR '1",
+            "ADMIN'--", "' OR 1=1--", "1' OR '1'='1",
+            "USERNAME=ADMIN", "PASSWORD=", "LOGIN=",
+            "PASSWD", "1=1--", "1 OR 1"
+        ],
+        "severity": "HIGH"
+    },
+    "xss": {
+        "patterns": [
+            "<SCRIPT", "</SCRIPT>", "JAVASCRIPT:", "ONERROR=",
+            "ONLOAD=", "ONCLICK=", "ALERT(", "DOCUMENT.COOKIE",
+            "DOCUMENT.WRITE", "EVAL(", "FROMCHARCODE", "IFRAME",
+            "<IMG", "SRC=JAVASCRIPT", "&#", "%3CSCRIPT",
+            "<SVG", "ONMOUSEOVER=", "ONFOCUS=", "EXPRESSION(",
+            "VBSCRIPT:", "LIVESCRIPT:"
+        ],
+        "severity": "HIGH"
+    },
+    "port_scan": {
+        "patterns": ["NMAP", "MASSCAN", "ZMAP", "UNICORNSCAN"],
+        "severity": "MEDIUM",
+        "threshold": 15,
+        "window_seconds": 5
+    },
+    "path_traversal": {
+        "patterns": [
+            "../", "..\\", "%2E%2E%2F", "%2E%2E/", "..%2F",
+            "%2E%2E%5C", "ETC/PASSWD", "ETC/SHADOW", "WIN/SYSTEM32",
+            "....//", "..%252F"
+        ],
+        "severity": "HIGH"
+    },
+    "command_injection": {
+        "patterns": [
+            "; LS", "| LS", "&& LS", "; CAT", "| CAT",
+            "; WHOAMI", "| WHOAMI", "; ID", "| ID",
+            "; PWD", "; WGET", "| WGET", "; CURL", "| CURL",
+            "`WHOAMI`", "$(WHOAMI)", ";WHOAMI", "|WHOAMI",
+            "%3BWHOAMI", "%7CWHOAMI"
+        ],
+        "severity": "CRITICAL"
+    }
+}
